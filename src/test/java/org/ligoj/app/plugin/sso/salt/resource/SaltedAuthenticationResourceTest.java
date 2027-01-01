@@ -71,9 +71,9 @@ class SaltedAuthenticationResourceTest extends AbstractAppTest {
 	}
 
 	@Test
-	void testCheckEmptyToken() throws Exception {
-		Assertions.assertNull(resource.checkSsoToken(null));
-		Assertions.assertThrows(AccessDeniedException.class, () -> Assertions.assertNull(resource.checkSsoToken("")));
+	void testCheckEmptyToken() {
+		Assertions.assertThrows(AccessDeniedException.class, () -> resource.checkSsoToken(null));
+		Assertions.assertThrows(AccessDeniedException.class, () -> resource.checkSsoToken(""));
 	}
 
 	@Test
